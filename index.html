@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>TRUTH LAB — Trung tâm kiểm chứng & Giáo dục năng lực số</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
+:root{
+  --bg:#071426;
+  --panel:#0d2036;
+  --panel2:#102943;
+  --line:#1b3a54;
+  --text:#edf7ff;
+  --muted:#9ab1c5;
+  --cyan:#26d7ed;
+  --cyan2:#0796b4;
+  --orange:#ff9b54;
+  --red:#ff647c;
+  --green:#5be0ae;
+  --shadow:0 20px 60px #020b17a8;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:radial-gradient(circle at 78% 0%,#103553 0,transparent 28%),var(--bg);
+  color:var(--text);
+  font-family:'Be Vietnam Pro',sans-serif;
+  line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:260px;
+  flex-shrink:0;
+  background:#08182a;
+  border-right:1px solid var(--line);
+  padding:22px 15px;
+  position:fixed;
+  inset:0 auto 0 0;
+  z-index:15;
+  display:flex;
+  flex-direction:column;
+  overflow-y:auto;
+}
+.brand{display:flex;align-items:center;gap:11px;padding:0 10px 22px}
+.brandmark{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(135deg,#1cd5e8,#087b9a);
+  display:grid;place-items:center;color:#052235;
+  box-shadow:0 0 25px #26d7ed44;
+  flex-shrink:0;
+}
+.brand strong{font:700 19px 'Space Grotesk',sans-serif;letter-spacing:1px;display:block;line-height:1.1}
+.brand small{display:block;color:#7ea4bb;font-size:9px;letter-spacing:1.3px;margin-top:2px}
+.navlabel{font-size:10px;color:#66869e;letter-spacing:1.5px;font-weight:700;padding:13px 12px 7px}
+.nav button{
+  border:0;background:transparent;color:#9bb2c5;
+  width:100%;padding:10px 12px;border-radius:10px;
+  text-align:left;display:flex;gap:11px;align-items:center;
+  margin:2px 0;font-size:13px;transition:.2s;
+}
+.nav button:hover,.nav button.active{background:#12334c;color:#fff}
+.nav button.active{box-shadow:inset 3px 0 var(--cyan);font-weight:500}
+.nav .ico{width:18px;height:18px;display:inline-flex;align-items:center;justify-content:center;color:var(--cyan);flex-shrink:0}
+.sidebottom{margin-top:auto;padding:14px 12px;border:1px solid var(--line);border-radius:13px;background:#0b2034}
+.sidebottom b{font-size:12px;display:flex;align-items:center;gap:7px}
+.sidebottom p{font-size:11px;color:var(--muted);margin:6px 0 0;line-height:1.45}
+.main{margin-left:260px;width:calc(100% - 260px);padding:0 34px 50px}
+.topbar{height:72px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #18354c;margin-bottom:28px;gap:12px}
+.crumb{font-size:12px;color:var(--muted);display:flex;align-items:center}
+.crumb b{color:#fff}
+.topright{display:flex;align-items:center;gap:10px}
+.statusdot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;box-shadow:0 0 10px var(--green)}
+.statusdot.amber{background:var(--orange);box-shadow:0 0 10px var(--orange)}
+.pill{border:1px solid var(--line);border-radius:30px;padding:6px 12px;color:#a9c4d6;font-size:11px;display:inline-flex;align-items:center;gap:7px;background:#0a1d31}
+.avatar{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#17435a;color:var(--cyan);font-weight:700;font-size:12px}
+.page{display:none;animation:fade .22s ease}
+.page.active{display:block}
+@keyframes fade{from{opacity:.3;transform:translateY(5px)}to{opacity:1;transform:none}}
+.eyebrow{color:var(--cyan);font-size:10px;letter-spacing:2px;font-weight:700;text-transform:uppercase}
+.pageTitle{font:700 26px/1.2 'Space Grotesk',sans-serif;margin:6px 0 8px}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:center;padding:18px 0 28px}
+.hero h1{font:700 clamp(32px,3.8vw,50px)/1.12 'Space Grotesk',sans-serif;margin:12px 0 14px;max-width:680px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);max-width:610px;font-size:14px;margin:0}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.btn{
+  border:1px solid var(--line);border-radius:9px;padding:10px 15px;
+  background:#102a43;color:#e9f8ff;font-weight:600;font-size:12px;
+  transition:.2s;display:inline-flex;align-items:center;gap:8px;
+}
+.btn:hover{transform:translateY(-2px);border-color:var(--cyan)}
+.btn.primary{background:linear-gradient(135deg,#1bc5d9,#0785a4);border:0;color:#032333;box-shadow:0 8px 25px #12bdd833}
+.btn.danger{background:#3a1d28;border-color:#7d384c;color:#ff9fb0}
+.btn.sm{padding:7px 11px;font-size:11px}
+.heroart{
+  min-height:255px;border:1px solid #1a4863;border-radius:20px;
+  background:linear-gradient(145deg,#0e2a43,#09182b);
+  position:relative;overflow:hidden;display:grid;place-items:center;
+}
+.orb{
+  width:165px;height:165px;border-radius:50%;
+  border:1px solid #2dd7e977;display:grid;place-items:center;
+  box-shadow:0 0 55px #13c6e333,inset 0 0 40px #13c6e322;position:relative;
+  color:var(--cyan);
+}
+.orb:before,.orb:after{content:"";position:absolute;border:1px dashed #2dd7e966;border-radius:50%;inset:-24px}
+.orb:after{inset:-48px;opacity:.45}
+.scanline{position:absolute;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);width:100%;top:50%;box-shadow:0 0 15px var(--cyan);animation:scan 4s infinite}
+@keyframes scan{0%,100%{transform:translateY(-100px);opacity:0}50%{transform:translateY(100px);opacity:1}}
+.floatlabel{position:absolute;font-size:9px;letter-spacing:1px;color:#8fb4c9;border:1px solid #22506a;background:#0b2038cc;padding:5px 9px;border-radius:6px}
+.fl1{top:20px;left:18px}
+.fl2{right:18px;bottom:20px}
+.fl3{right:18px;top:36px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin:10px 0 24px}
+.stat,.card{background:linear-gradient(145deg,#0d2238,#0b1c30);border:1px solid var(--line);border-radius:14px}
+.stat{padding:16px}
+.stat small{color:var(--muted);font-size:10px;letter-spacing:.4px}
+.stat strong{display:block;font:700 24px 'Space Grotesk',sans-serif;margin:5px 0}
+.stat em{font-style:normal;font-size:10px;color:var(--green)}
+.sectionhead{display:flex;align-items:flex-end;justify-content:space-between;margin:26px 0 14px;gap:15px}
+.sectionhead h2{font:600 18px 'Space Grotesk',sans-serif;margin:4px 0}
+.sectionhead p{margin:0;color:var(--muted);font-size:12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{padding:18px}
+.card h3{font-size:14px;margin:0 0 7px}
+.card p{font-size:12px;color:var(--muted);margin:0}
+.feature{min-height:142px;position:relative;overflow:hidden;cursor:pointer;transition:.2s}
+.feature:hover{transform:translateY(-3px);border-color:#2bbbd0}
+.feature .bigico{width:38px;height:38px;border-radius:10px;background:#112e47;border:1px solid #1e4b69;display:grid;place-items:center;color:var(--cyan);margin-bottom:13px}
+.feature .arrow{position:absolute;right:16px;bottom:14px;color:var(--cyan);font-size:14px}
+.tag{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:6px;font-size:10px;font-weight:700;letter-spacing:.2px;background:#18384b;color:#a6ddec}
+.tag.green{background:#123c35;color:#6de6b5}
+.tag.orange{background:#49301f;color:#ffb77e}
+.tag.red{background:#482331;color:#ff91a5}
+.tag.gray{background:#243346;color:#b4c5d5}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}
+.field{background:#081a2d;border:1px solid #24445d;border-radius:9px;padding:11px 12px;color:#effaff;outline:none;width:100%;font-size:12px}
+.field:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #1cc6dc1c}
+.toolbar .field{flex:1;min-width:190px}
+.field::placeholder{color:#6e8ba2}
+textarea.field{min-height:105px;resize:vertical}
+select.field{appearance:auto}
+.result{border:1px solid #22536a;background:#0b273a;border-radius:12px;padding:16px;margin-top:15px;display:none}
+.result.show{display:block}
+.result h3{margin:0 0 6px;font-size:14px}
+.result p{font-size:12px;color:#b7cedc;margin:6px 0}
+.result ul{margin:8px 0;padding-left:18px;color:#d6e9f5}
+.result li{margin:4px 0}
+.meter{height:8px;background:#18354a;border-radius:8px;overflow:hidden;margin:10px 0}
+.meter span{display:block;height:100%;transition:width .35s ease}
+.notice{border-left:3px solid var(--orange);background:#33291f;padding:11px 13px;color:#ffd1a9;font-size:11px;border-radius:0 8px 8px 0;margin-top:14px;line-height:1.5}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.formgroup{display:flex;flex-direction:column;gap:6px}
+.formgroup label{font-size:10px;color:#9db6c8;font-weight:700;letter-spacing:.3px}
+.span2{grid-column:1/-1}
+.case{border:1px solid var(--line);border-radius:12px;padding:16px;background:#0c2136;display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.casehead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.case h3{font-size:14px;margin:6px 0}
+.case p{font-size:12px;color:var(--muted);margin:0}
+.case .source{font-size:10px;color:#6e9cb4;margin-top:4px}
+.clicktitle{color:#dffaff;cursor:pointer;transition:.15s}
+.clicktitle:hover{color:var(--cyan)}
+.mapbox{height:340px;border:1px solid #1d4b64;border-radius:14px;position:relative;overflow:hidden;background:linear-gradient(135deg,#0a2035,#102d45)}
+.mapgrid{position:absolute;inset:0;background-image:linear-gradient(#1d4960 1px,transparent 1px),linear-gradient(90deg,#1d4960 1px,transparent 1px);background-size:35px 35px;opacity:.22}
+.mapshape{position:absolute;width:190px;height:255px;left:43%;top:32px;border:2px solid #27718a;border-radius:45% 55% 50% 40%;transform:rotate(12deg);background:#15506a44;clip-path:polygon(35% 0,75% 10%,100% 35%,70% 60%,78% 100%,40% 87%,25% 65%,0 35%)}
+.pin{
+  position:absolute;width:16px;height:16px;border-radius:50%;border:2px solid #fff;
+  background:var(--orange);box-shadow:0 0 0 6px #ff9b5438,0 0 16px var(--orange);
+  padding:0;transition:.2s;
+}
+.pin:hover,.pin.active{transform:scale(1.25)}
+.pin.cyan{background:var(--cyan);box-shadow:0 0 0 6px #26d7ed38,0 0 16px var(--cyan)}
+.pin.green{background:var(--green);box-shadow:0 0 0 6px #5be0ae38,0 0 16px var(--green)}
+.pin.red{background:var(--red);box-shadow:0 0 0 6px #ff647c38,0 0 16px var(--red)}
+.mapcaption{position:absolute;bottom:14px;left:14px;right:14px;max-width:390px;background:#071b2cf0;padding:12px 14px;border:1px solid #27556f;border-radius:10px;font-size:11px}
+.quizopt{width:100%;text-align:left;margin:7px 0;padding:12px 14px;border-radius:9px;border:1px solid #24465d;background:#0b2035;color:#d9edf8;font-size:12px;transition:.15s}
+.quizopt:hover:not(:disabled){border-color:var(--cyan);background:#102b45}
+.quizopt.correct{border-color:var(--green);background:#12392f;color:#d6ffef}
+.quizopt.wrong{border-color:var(--red);background:#40202b;color:#ffd6df}
+.progress{height:6px;background:#1b3449;border-radius:9px;overflow:hidden}
+.progress span{height:100%;display:block;background:var(--cyan);transition:width .3s ease}
+.article{padding:14px 0;border-bottom:1px solid var(--line)}
+.article:last-child{border:0}
+.article b{font-size:12px}
+.article p{font-size:11px;color:var(--muted);margin:4px 0 6px}
+.modal{display:none;position:fixed;inset:0;background:#020812d9;z-index:30;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modalbox{width:min(580px,100%);background:#0c2137;border:1px solid #2a526b;border-radius:16px;padding:22px;box-shadow:var(--shadow);max-height:90vh;overflow:auto}
+.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.xbtn{border:0;background:#18364d;color:white;border-radius:8px;padding:6px 11px;font-size:11px}
+.toast{position:fixed;bottom:22px;right:22px;background:#123b37;border:1px solid #2d8e77;color:#b8ffe5;padding:12px 16px;border-radius:10px;font-size:12px;z-index:40;display:none;box-shadow:var(--shadow)}
+.toast.show{display:block}
+.mobilemenu{display:none}
+.backdrop{display:none;position:fixed;inset:0;background:#020913b8;z-index:12}
+.backdrop.show{display:block}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.footer{border-top:1px solid var(--line);margin-top:38px;padding:20px 0;color:#6e8da4;font-size:11px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.empty{text-align:center;padding:28px;color:var(--muted);font-size:12px;grid-column:1/-1}
+.methodlist{display:grid;gap:10px;margin-top:12px}
+.methoditem{padding:12px;border:1px solid var(--line);border-radius:10px;background:#091b2e}
+@media(max-width:1000px){
+  .sidebar{width:225px}
+  .main{margin-left:225px;width:calc(100% - 225px);padding:0 22px 40px}
+  .hero{grid-template-columns:1fr}
+  .heroart{min-height:200px}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:1fr 1fr}
+}
+@media(max-width:720px){
+  .sidebar{transform:translateX(-100%);transition:.25s;width:265px;box-shadow:var(--shadow)}
+  .sidebar.open{transform:none}
+  .main{margin:0;width:100%;padding:0 16px 35px}
+  .topbar{height:62px;margin-bottom:20px}
+  .mobilemenu{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:#10283f;color:white;padding:7px 10px;border-radius:8px;margin-right:9px}
+  .topright .pill{display:none}
+  .hero h1{font-size:32px}
+  .stats{gap:8px}
+  .stat strong{font-size:20px}
+  .grid2,.grid3,.formgrid{grid-template-columns:1fr}
+  .span2{grid-column:auto}
+  .sectionhead{align-items:flex-start;flex-direction:column}
+  .footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div class="backdrop" id="backdrop"></div>
+<div class="shell">
+<aside class="sidebar" id="sidebar">
+  <div class="brand">
+    <div class="brandmark">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+    </div>
+    <div><strong>TRUTH LAB</strong><small>GIÁO DỤC KIỂM CHỨNG SỐ</small></div>
+  </div>
+  <div class="navlabel">KHÔNG GIAN LÀM VIỆC</div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></span>Tổng quan</button>
+    <button data-page="scanner"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>Phân tích tin tức</button>
+    <button data-page="database"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></span>Kho hồ sơ mẫu</button>
+    <button data-page="report"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></span>Báo cáo tin đáng ngờ</button>
+    <button data-page="evidence"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg></span>Hồ sơ xác minh</button>
+    <div class="navlabel">CỘNG ĐỒNG & HỌC TẬP</div>
+    <button data-page="media"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></span>Kiểm tra hình ảnh</button>
+    <button data-page="community"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>Cộng đồng đối chiếu</button>
+    <button data-page="map"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg></span>Bản đồ minh họa</button>
+    <button data-page="battle"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>Thử thách nhận diện</button>
+    <button data-page="academy"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></span>Góc kiến thức số</button>
+    <div class="navlabel">MINH BẠCH DỰ ÁN</div>
+    <button data-page="about"><span class="ico"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg></span>Về dự án & Phương pháp</button>
+  </nav>
+  <div class="sidebottom">
+    <b><span class="statusdot amber"></span> Chế độ trải nghiệm học tập</b>
+    <p>Mô phỏng quy trình kiểm chứng thông tin. Luôn đối chiếu nguồn gốc trước khi chia sẻ.</p>
+  </div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+  <div class="crumb"><button class="mobilemenu" id="menuBtn" aria-label="Mở menu">☰</button><span>TRUTH LAB / </span>&nbsp;<b id="crumb">Tổng quan</b></div>
+  <div class="topright">
+    <span class="pill"><span class="statusdot amber"></span> Bản mô phỏng giáo dục</span>
+    <div class="avatar" title="TRUTH LAB">TL</div>
+  </div>
+</header>
+
+<section class="page active" id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">NỀN TẢNG RÈN LUYỆN TƯ DUY PHẢN BIỆN SỐ</div>
+      <h1>ĐỪNG VỘI TIN.<br><span>HÃY KIỂM CHỨNG.</span></h1>
+      <p>Không gian thực hành nhận diện dấu hiệu thông tin sai lệch, đối chiếu bằng chứng qua các tình huống minh họa và trang bị kỹ năng tự bảo vệ trên môi trường mạng.</p>
+      <div class="actions">
+        <button class="btn primary" data-go="scanner">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Phân tích nội dung ngay
+        </button>
+        <button class="btn" data-go="report">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Gửi tin cần đối chiếu
+        </button>
+        <button class="btn" data-go="about">Phương pháp & Giới hạn</button>
+      </div>
+    </div>
+    <div class="heroart">
+      <div class="floatlabel fl1">RULE-BASED CHECKLIST</div>
+      <div class="floatlabel fl2">SOURCE • EVIDENCE • CONTEXT</div>
+      <div class="floatlabel fl3">MEDIA LITERACY</div>
+      <div class="orb">
+        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+      </div>
+      <div class="scanline"></div>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><small>HỒ SƠ MINH HỌA</small><strong id="statCases">06</strong><em>● Sẵn sàng tra cứu</em></div>
+    <div class="stat"><small>BÁO CÁO TRONG PHIÊN</small><strong id="statReports">00</strong><em>● Lưu tại trình duyệt</em></div>
+    <div class="stat"><small>BÀI HỌC KỸ NĂNG</small><strong>08</strong><em>● Đã hoàn thiện</em></div>
+    <div class="stat"><small>CÂU HỎI THỬ THÁCH</small><strong>08</strong><em>● Tình huống thực tế</em></div>
+  </div>
+
+  <div class="sectionhead"><div><div class="eyebrow">BẮT ĐẦU TỪ ĐÂU?</div><h2>Công cụ thực hành dành cho bạn</h2><p>Chọn một mô-đun bên dưới để trải nghiệm quy trình kiểm chứng từng bước.</p></div></div>
+  <div class="grid3">
+    <div class="card feature" data-go="scanner">
+      <div class="bigico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+      <h3>Phân tích dấu hiệu tin tức</h3><p>Quét từ khóa cảm xúc, kiểm tra sự thiếu hụt nguồn dẫn và gợi ý bước đối chiếu.</p><span class="arrow">↗</span>
+    </div>
+    <div class="card feature" data-go="database">
+      <div class="bigico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+      <h3>Kho hồ sơ minh họa</h3><p>Tra cứu các tình huống thông tin sai lệch phổ biến và cách xử lý.</p><span class="arrow">↗</span>
+    </div>
+    <div class="card feature" data-go="report">
+      <div class="bigico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg></div>
+      <h3>Báo cáo tin đáng ngờ</h3><p>Thực hành lập phiếu đề nghị xác minh có dẫn nguồn và không lộ dữ liệu cá nhân.</p><span class="arrow">↗</span>
+    </div>
+    <div class="card feature" data-go="media">
+      <div class="bigico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg></div>
+      <h3>Kiểm tra hình ảnh</h3><p>Xem thông số tệp ảnh và thực hành checklist truy nguồn gốc hình ảnh.</p><span class="arrow">↗</span>
+    </div>
+    <div class="card feature" data-go="battle">
+      <div class="bigico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div>
+      <h3>Thử thách nhận diện</h3><p>8 tình huống thực tế giúp rèn phản xạ bình tĩnh trước tin nóng.</p><span class="arrow">↗</span>
+    </div>
+    <div class="card feature" data-go="academy">
+      <div class="bigico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg></div>
+      <h3>Góc kiến thức số</h3><p>8 bài hướng dẫn ngắn gọn, thực tế về kiểm chứng tin và phòng tránh lừa đảo.</p><span class="arrow">↗</span>
+    </div>
+  </div>
+
+  <div class="sectionhead"><div><div class="eyebrow">TÌNH HUỐNG TIÊU BIỂU</div><h2>Hồ sơ minh họa đáng chú ý</h2></div><button class="btn sm" data-go="database">Xem toàn bộ kho →</button></div>
+  <div id="homeCases" class="grid2"></div>
+</section>
+
+<section class="page" id="scanner">
+  <div class="eyebrow">RULE-BASED CONTENT ANALYZER</div>
+  <h1 class="pageTitle">Phân tích dấu hiệu tin tức</h1>
+  <p class="muted">Dán nội dung bài đăng hoặc đường dẫn để hệ thống rà soát các dấu hiệu ngôn ngữ đáng ngờ và gợi ý bước đối chiếu.</p>
+  <div class="card" style="margin-top:20px">
+    <div class="formgroup">
+      <label>NỘI DUNG HOẶC ĐƯỜNG LINK CẦN PHÂN TÍCH</label>
+      <textarea id="scanText" class="field" placeholder="Dán đoạn tin nhắn, bài đăng mạng xã hội hoặc đường link tại đây..."></textarea>
+    </div>
+    <div class="toolbar">
+      <button class="btn primary" id="scanBtn">Phân tích dấu hiệu</button>
+      <button class="btn" id="sampleScan">Nạp ví dụ mẫu</button>
+      <button class="btn" id="clearScan">Xóa nội dung</button>
+    </div>
+    <div id="scanResult" class="result"></div>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h3>Công cụ này kiểm tra gì?</h3><p>Rà soát từ ngữ giật gân, lời kêu gọi chia sẻ gấp, tuyên bố chữa bệnh/tài chính tuyệt đối và mức độ thiếu hụt thông tin nguồn gốc.</p></div>
+    <div class="card"><h3>Công cụ không làm thay điều gì?</h3><p>Không tự kết luận đúng/sai thay con người. Mọi tuyên bố cần được đối chiếu với văn bản gốc, cơ quan chức năng hoặc báo chí chính thống.</p></div>
+  </div>
+  <div class="notice">Minh bạch kỹ thuật: Chức năng này hoạt động bằng bộ quy tắc phân tích từ khóa và cấu trúc văn bản chạy trực tiếp trên trình duyệt, chưa kết nối cơ sở dữ liệu báo chí hay mô hình AI trực tuyến.</div>
+</section>
+
+<section class="page" id="database">
+  <div class="eyebrow">CASE ARCHIVE</div>
+  <h1 class="pageTitle">Kho hồ sơ minh họa</h1>
+  <p class="muted">Tra cứu các tình huống thông tin theo từ khóa, chủ đề hoặc trạng thái xử lý. Bấm vào tiêu đề để xem chi tiết.</p>
+  <div class="toolbar">
+    <input id="dbSearch" class="field" placeholder="Tìm theo nội dung, từ khóa hoặc mã hồ sơ (VD: TL-001)...">
+    <select id="dbFilter" class="field" style="max-width:220px">
+      <option value="all">Tất cả trạng thái</option>
+      <option>Đã xác minh sai lệch</option>
+      <option>Đang xác minh</option>
+      <option>Chưa đủ bằng chứng</option>
+      <option>Mới tiếp nhận</option>
+    </select>
+  </div>
+  <div id="dbList" class="grid2"></div>
+  <div class="notice">Lưu ý: Số lượt báo cáo chỉ phản ánh mức độ quan tâm, không phải bằng chứng kết luận một thông tin là sai sự thật.</div>
+</section>
+
+<section class="page" id="report">
+  <div class="eyebrow">COMMUNITY REPORT</div>
+  <h1 class="pageTitle">Báo cáo tin đáng ngờ</h1>
+  <p class="muted">Thực hành gửi yêu cầu kiểm chứng có cấu trúc. Dữ liệu bạn gửi sẽ được thêm vào kho hồ sơ trong phiên làm việc này.</p>
+  <div class="card" style="margin-top:20px">
+    <form id="reportForm" class="formgrid">
+      <div class="formgroup"><label>LOẠI NỘI DUNG</label><select class="field" id="rType" required><option value="">Chọn loại thông tin</option><option>Tin tức / bài đăng</option><option>Hình ảnh</option><option>Video</option><option>Đường link / trang web</option><option>Tin nhắn lừa đảo</option></select></div>
+      <div class="formgroup"><label>CHỦ ĐỀ</label><select class="field" id="rTopic"><option>Đời sống</option><option>Sức khỏe</option><option>Giáo dục</option><option>Kinh tế / Tài chính</option><option>Công nghệ</option><option>Thiên tai / Khẩn cấp</option></select></div>
+      <div class="formgroup span2"><label>TIÊU ĐỀ HOẶC TÓM TẮT NỘI DUNG</label><input id="rTitle" class="field" required placeholder="Ví dụ: Tin đồn thay đổi lịch thi lan truyền qua ảnh chụp màn hình..."></div>
+      <div class="formgroup span2"><label>ĐƯỜNG LINK NGUỒN (NẾU CÓ)</label><input id="rUrl" type="url" class="field" placeholder="https://..."></div>
+      <div class="formgroup span2"><label>MÔ TẢ VÀ LÝ DO NGHI NGỜ</label><textarea id="rDesc" class="field" required placeholder="Thông tin xuất hiện ở đâu? Điểm nào thiếu rõ ràng hoặc mâu thuẫn?"></textarea></div>
+      <div class="formgroup span2"><label>GHI CHÚ BẰNG CHỨNG (TUYỆT ĐỐI KHÔNG GỬI THÔNG TIN CÁ NHÂN)</label><input id="rEvidence" class="field" placeholder="Ví dụ: không có số văn bản, ảnh cắt mất ngày đăng..."></div>
+      <div class="span2"><label style="display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted)"><input type="checkbox" required style="accent-color:#20c9df;margin-top:3px"> Tôi xác nhận đây là đề nghị đối chiếu thông tin, không chứa số điện thoại, địa chỉ cá nhân hay cáo buộc vô căn cứ.</label></div>
+      <div class="span2"><button class="btn primary" type="submit">Gửi phiếu đề nghị xác minh →</button></div>
+    </form>
+  </div>
+  <div class="notice">Bảo vệ dữ liệu: Không nhập số điện thoại, CCCD, địa chỉ nhà riêng hoặc thông tin định danh cá nhân khi chưa có căn cứ pháp lý.</div>
+</section>
+
+<section class="page" id="evidence">
+  <div class="eyebrow">EVIDENCE BOARD</div>
+  <h1 class="pageTitle">Hồ sơ xác minh chi tiết</h1>
+  <p class="muted">Cấu trúc chuẩn của một hồ sơ kiểm chứng: Tuyên bố gốc → Phân tích bối cảnh → Nguồn đối chiếu → Khuyến nghị.</p>
+  <div id="evidenceList" class="grid2" style="margin-top:18px"></div>
+</section>
+
+<section class="page" id="media">
+  <div class="eyebrow">MEDIA CHECKLIST</div>
+  <h1 class="pageTitle">Kiểm tra hình ảnh & video</h1>
+  <p class="muted">Tải ảnh lên để kiểm tra thông số tệp cơ bản trên trình duyệt và áp dụng quy trình truy tìm nguồn gốc.</p>
+  <div class="card" style="margin-top:20px">
+    <div class="formgroup"><label>CHỌN TỆP HÌNH ẢNH TỪ THIẾT BỊ</label><input id="mediaFile" type="file" accept="image/*" class="field"></div>
+    <div id="mediaPreview" style="margin-top:15px"></div>
+    <button class="btn primary" id="mediaAnalyze" style="margin-top:14px">Đọc thông số & Tạo checklist</button>
+    <div id="mediaResult" class="result"></div>
+  </div>
+  <div class="grid2" style="margin-top:15px">
+    <div class="card"><h3>1. Truy tìm nguồn gốc ảnh</h3><p>Sử dụng tìm kiếm hình ảnh ngược (Google Lens, TinEye) để tìm bài đăng sớm nhất, kiểm tra xem ảnh cũ có bị gán chú thích mới hay không.</p></div>
+    <div class="card"><h3>2. Quan sát chi tiết thị giác</h3><p>Kiểm tra chữ viết trên biển hiệu, bóng đổ, tỷ lệ bàn tay/khuôn mặt, độ đồng nhất ánh sáng và âm thanh nếu là video.</p></div>
+  </div>
+  <div class="notice">Lưu ý: Tệp ảnh được xử lý cục bộ ngay trên trình duyệt của bạn, không tải lên máy chủ. Bản demo chưa tích hợp mô hình nhận diện deepfake.</div>
+</section>
+
+<section class="page" id="community">
+  <div class="eyebrow">COLLABORATIVE FACT-CHECKING</div>
+  <h1 class="pageTitle">Cộng đồng đối chiếu</h1>
+  <p class="muted">Thực hành bổ sung đường dẫn tài liệu gốc hoặc bài báo chính thống để làm rõ một hồ sơ.</p>
+  <div class="card" style="margin-top:18px">
+    <h3>3 nguyên tắc tham gia</h3>
+    <div class="grid3" style="margin-top:13px">
+      <div><span class="tag">01 · DẪN NGUỒN</span><p style="margin-top:8px">Ưu tiên văn bản quy phạm, cổng thông tin cơ quan nhà nước hoặc báo chí có kiểm chứng.</p></div>
+      <div><span class="tag">02 · KHÁCH QUAN</span><p style="margin-top:8px">Tập trung vào tính xác thực của thông tin, không công kích cá nhân người chia sẻ.</p></div>
+      <div><span class="tag">03 · RÕ RÀNG</span><p style="margin-top:8px">Phân biệt rạch ròi giữa dữ kiện có bằng chứng và nhận định chủ quan.</p></div>
+    </div>
+  </div>
+  <div class="sectionhead"><div><h2>Bổ sung nguồn tham khảo</h2><p>Đóng góp được lưu cục bộ trong trình duyệt của bạn.</p></div></div>
+  <div class="card">
+    <form id="communityForm" class="formgrid">
+      <div class="formgroup"><label>MÃ HỒ SƠ LIÊN QUAN</label><input id="cCase" class="field" placeholder="Ví dụ: TL-001"></div>
+      <div class="formgroup"><label>PHÂN LOẠI NGUỒN</label><select id="cKind" class="field"><option>Cổng thông tin chính thức</option><option>Báo chí chính thống</option><option>Tài liệu nghiên cứu</option><option>Nguồn đối chiếu khác</option></select></div>
+      <div class="formgroup span2"><label>ĐƯỜNG LINK TÀI LIỆU</label><input id="cLink" class="field" type="url" required placeholder="https://..."></div>
+      <div class="formgroup span2"><label>TÓM TẮT NỘI DUNG ĐỐI CHIẾU</label><textarea id="cNote" class="field" placeholder="Nguồn này xác nhận hay bác bỏ chi tiết nào trong hồ sơ?"></textarea></div>
+      <div class="span2"><button class="btn primary" type="submit">Lưu nguồn đối chiếu</button></div>
+    </form>
+    <div id="communityFeed"></div>
+  </div>
+</section>
+
+<section class="page" id="map">
+  <div class="eyebrow">VISUALIZATION DEMO</div>
+  <h1 class="pageTitle">Bản đồ cảnh báo minh họa</h1>
+  <p class="muted">Bấm vào từng điểm ghim trên bản đồ để xem ví dụ về cách phân loại các nhóm tin đồn phổ biến theo chủ đề.</p>
+  <div class="mapbox" style="margin-top:20px">
+    <div class="mapgrid"></div>
+    <div class="mapshape"></div>
+    <button type="button" class="pin red active" data-pin="0" style="left:50%;top:24%" aria-label="Điểm minh họa 1"></button>
+    <button type="button" class="pin cyan" data-pin="1" style="left:56%;top:50%" aria-label="Điểm minh họa 2"></button>
+    <button type="button" class="pin" data-pin="2" style="left:53%;top:72%" aria-label="Điểm minh họa 3"></button>
+    <button type="button" class="pin green" data-pin="3" style="left:45%;top:80%" aria-label="Điểm minh họa 4"></button>
+    <div class="floatlabel" style="left:16px;top:16px">DỮ LIỆU MINH HỌA TƯƠNG TÁC</div>
+    <div class="mapcaption" id="mapCaption"></div>
+  </div>
+  <div class="grid3" style="margin-top:15px">
+    <div class="card"><span class="tag red">Cảnh báo cao</span><h3 style="margin-top:10px">Tin giả mạo khẩn cấp</h3><p>Các tin đồn gây hoang mang về thiên tai, dịch bệnh hoặc chính sách giáo dục cần đối chiếu ngay nguồn chính thức.</p></div>
+    <div class="card"><span class="tag orange">Đang theo dõi</span><h3 style="margin-top:10px">Chiêu trò lừa đảo trực tuyến</h3><p>Giả mạo tuyển dụng, khóa tài khoản ngân hàng hoặc nhận quà miễn phí qua đường link lạ.</p></div>
+    <div class="card"><span class="tag gray">Minh họa giao diện</span><h3 style="margin-top:10px">Chưa kết nối dữ liệu thời gian thực</h3><p>Tọa độ và tình huống trên bản đồ phục vụ mục đích minh họa trực quan cho dự án giáo dục.</p></div>
+  </div>
+</section>
+
+<section class="page" id="battle">
+  <div class="eyebrow">INTERACTIVE QUIZ</div>
+  <h1 class="pageTitle">Thử thách nhận diện tin giả</h1>
+  <p class="muted">Hoàn thành 8 tình huống thực tế để kiểm tra phản xạ đọc hiểu và kiểm chứng thông tin của bạn.</p>
+  <div class="card" style="margin-top:20px;max-width:780px">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="tag">CÂU HỎI <b id="qNum">1</b>/8</span>
+      <span class="small muted">Điểm hiện tại: <b id="score">0</b>/8</span>
+    </div>
+    <div class="progress" style="margin:15px 0"><span id="qProgress" style="width:12.5%"></span></div>
+    <h3 id="question" style="font-size:16px;line-height:1.55"></h3>
+    <div id="options"></div>
+    <div id="quizExplain" class="result"></div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
+      <button class="btn primary" id="nextQ" style="display:none">Câu tiếp theo →</button>
+      <button class="btn" id="restartQ">Làm lại từ đầu</button>
+    </div>
+  </div>
+</section>
+
+<section class="page" id="academy">
+  <div class="eyebrow">DIGITAL LITERACY ACADEMY</div>
+  <h1 class="pageTitle">Góc kiến thức số</h1>
+  <p class="muted">8 chuyên đề nền tảng giúp bạn đọc tin tỉnh táo, nhận diện thao túng tâm lý và chia sẻ có trách nhiệm. Bấm vào từng bài để đọc chi tiết.</p>
+  <div id="academyGrid" class="grid2" style="margin-top:20px"></div>
+</section>
+
+<section class="page" id="about">
+  <div class="eyebrow">TRANSPARENCY & METHODOLOGY</div>
+  <h1 class="pageTitle">Về dự án & Phương pháp luận</h1>
+  <p class="muted">Minh bạch về mục tiêu giáo dục, tiêu chí phân loại trạng thái và giới hạn kỹ thuật của nền tảng TRUTH LAB.</p>
+
+  <div class="grid2" style="margin-top:20px">
+    <div class="card">
+      <h3>Mục tiêu của TRUTH LAB</h3>
+      <p>TRUTH LAB được xây dựng như một môi trường thực hành <b>năng lực số (Media & Information Literacy)</b> dành cho học sinh, sinh viên và cộng đồng. Thay vì thay người dùng quyết định đâu là sự thật, nền tảng tập trung rèn luyện quy trình đặt câu hỏi, truy tìm nguồn gốc và đối chiếu bằng chứng độc lập.</p>
+    </div>
+    <div class="card">
+      <h3>Tuyên bố giới hạn kỹ thuật</h3>
+      <p>Phiên bản hiện tại là <b>nền tảng web tĩnh phục vụ giáo dục</b>: các công cụ phân tích văn bản, kiểm tra ảnh, bản đồ cảnh báo và kho hồ sơ sử dụng quy tắc minh họa và dữ liệu mẫu lưu cục bộ trên trình duyệt (<code>localStorage</code>), chưa kết nối mô hình AI hay hệ thống giám sát tin tức thời gian thực.</p>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:15px">
+    <h3>Tiêu chí gán nhãn trạng thái hồ sơ</h3>
+    <div class="methodlist">
+      <div class="methoditem"><span class="tag red">Đã xác minh sai lệch</span><p style="margin-top:6px">Nội dung tuyên bố mâu thuẫn trực tiếp với văn bản chính thức, dữ liệu khoa học hoặc đã bị cơ quan có thẩm quyền bác bỏ.</p></div>
+      <div class="methoditem"><span class="tag orange">Đang xác minh</span><p style="margin-top:6px">Thông tin đang lan truyền mạnh, đội ngũ/người học đang thu thập nguồn gốc ban đầu và đối chiếu từ nhiều kênh độc lập.</p></div>
+      <div class="methoditem"><span class="tag gray">Chưa đủ bằng chứng</span><p style="margin-top:6px">Chưa tìm thấy tài liệu gốc để khẳng định hoặc phủ định hoàn toàn; khuyến nghị người đọc chưa chia sẻ như sự thật đã kiểm chứng.</p></div>
+      <div class="methoditem"><span class="tag green">Mới tiếp nhận</span><p style="margin-top:6px">Báo cáo vừa được gửi từ người dùng trong phiên trải nghiệm, đang ở bước sàng lọc ban đầu.</p></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:15px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap">
+    <div>
+      <h3>Quản lý dữ liệu trải nghiệm trên trình duyệt</h3>
+      <p>Nếu bạn đã thử nghiệm gửi báo cáo hoặc thêm nguồn đối chiếu và muốn đưa trang web về trạng thái ban đầu, hãy bấm nút bên cạnh.</p>
+    </div>
+    <button class="btn danger" id="resetDemo">Khôi phục dữ liệu mẫu</button>
+  </div>
+</section>
+
+<footer class="footer">
+  <span>© 2026 TRUTH LAB · Dự án giáo dục năng lực số & kiểm chứng thông tin</span>
+  <span>Bình tĩnh · Đối chiếu nguồn · Chia sẻ có trách nhiệm</span>
+</footer>
+</main>
+</div>
+
+<div class="modal" id="caseModal">
+  <div class="modalbox">
+    <div class="modalhead"><span class="eyebrow" id="modalEyebrow">CHI TIẾT HỒ SƠ</span><button class="xbtn" id="closeModal">Đóng ✕</button></div>
+    <div id="modalContent"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const safeUrl = u => {
+  try {
+    const p = new URL(String(u).trim());
+    return (p.protocol === 'http:' || p.protocol === 'https:') ? p.href : '#';
+  } catch { return '#'; }
+};
+
+const initialCases = [
+  {id:'TL-001',title:'Tin đồn về chính sách miễn giảm học phí chia sẻ thiếu văn bản gốc',topic:'Giáo dục',status:'Chưa đủ bằng chứng',date:'20/12/2026',reports:8,claim:'Bài đăng lan truyền nội dung về chính sách hỗ trợ học phí mới nhưng chỉ dùng ảnh chụp đoạn chữ, không kèm số hiệu văn bản hay cơ quan ban hành.',analysis:'Chưa thể xác nhận tính chính xác chỉ từ ảnh chụp màn hình. Cần đối chiếu trực tiếp trên Cổng thông tin điện tử của Bộ Giáo dục và Đào tạo hoặc cơ sở đào tạo liên quan.',sources:['Cổng thông tin điện tử Bộ Giáo dục và Đào tạo','Thông báo chính thức từ phòng đào tạo nhà trường'],advice:'Không chia sẻ lại như thông tin đã xác thực; luôn kiểm tra số văn bản và ngày hiệu lực.'},
+  {id:'TL-002',title:'Hình ảnh thiên tai từ năm cũ bị đăng lại kèm chú thích sự kiện mới',topic:'Thiên tai / Khẩn cấp',status:'Đang xác minh',date:'19/12/2026',reports:14,claim:'Một bức ảnh ngập lụt được chia sẻ kèm mô tả về tình hình mưa bão hiện tại nhưng không ghi rõ địa điểm và thời điểm chụp.',analysis:'Dạng sai lệch phổ biến nhất trong mùa mưa bão là lấy ảnh cũ hoặc ảnh ở quốc gia khác để câu tương tác. Tìm kiếm hình ảnh ngược giúp xác định mốc thời gian đăng tải đầu tiên.',sources:['Trung tâm Dự báo Khí tượng Thủy văn Quốc gia','Công cụ tìm kiếm hình ảnh ngược (Google Lens / TinEye)'],advice:'Kiểm tra ngày đăng gốc và đối chiếu bản tin chính thức trước khi chia sẻ cảnh báo.'},
+  {id:'TL-003',title:'Quảng cáo thực phẩm chức năng khẳng định chữa khỏi bệnh 100%',topic:'Sức khỏe',status:'Đã xác minh sai lệch',date:'18/12/2026',reports:21,claim:'Bài quảng cáo cam kết sản phẩm chữa dứt điểm bệnh mạn tính chỉ sau 7 ngày mà không cần dùng thuốc điều trị.',analysis:'Tuyên bố hiệu quả tuyệt đối (100%, dứt điểm mọi trường hợp) trái với nguyên tắc y khoa và quy định quảng cáo thực phẩm bảo vệ sức khỏe.',sources:['Cục An toàn thực phẩm - Bộ Y tế','Khuyến cáo của bác sĩ chuyên khoa và tài liệu y khoa có phản biện'],advice:'Không tự ý bỏ phác đồ điều trị theo quảng cáo mạng xã hội; tham khảo ý kiến nhân viên y tế.'},
+  {id:'TL-004',title:'Thông báo tuyển dụng cộng tác viên yêu cầu chuyển khoản phí giữ chỗ',topic:'Kinh tế / Tài chính',status:'Đã xác minh sai lệch',date:'17/12/2026',reports:17,claim:'Tin tuyển dụng việc nhẹ lương cao yêu cầu ứng viên nộp phí hồ sơ hoặc đặt cọc trước khi nhận việc.',analysis:'Doanh nghiệp tuyển dụng hợp pháp không yêu cầu người lao động chuyển tiền đặt cọc để được phỏng vấn hoặc làm nhiệm vụ trực tuyến.',sources:['Cổng thông tin cảnh báo an toàn thông tin (khonggianmang.vn)','Kênh tuyển dụng chính thức của doanh nghiệp'],advice:'Tuyệt đối không chuyển tiền hoặc cung cấp mã OTP cho các lời mời làm việc qua mạng.'},
+  {id:'TL-005',title:'Câu trích dẫn phát biểu của chuyên gia bị cắt khỏi ngữ cảnh gốc',topic:'Đời sống',status:'Mới tiếp nhận',date:'21/12/2026',reports:4,claim:'Một câu nói ngắn được thiết kế thành ảnh trích dẫn lan truyền mạnh nhưng lược bỏ điều kiện và bối cảnh phát biểu ban đầu.',analysis:'Cần tìm video hoặc bài phỏng vấn nguyên văn để xem câu nói nằm trong lập luận nào, tránh hiểu sai ý người phát biểu.',sources:['Bản ghi phỏng vấn đầy đủ từ đơn vị báo chí gốc','Trang thông tin chính thức của nhân vật/tổ chức'],advice:'Tìm đọc nguyên văn bài phỏng vấn trước khi bình luận hoặc chia sẻ.'},
+  {id:'TL-006',title:'Ảnh chụp thông báo thay đổi lịch học/lịch thi không rõ đơn vị phát hành',topic:'Giáo dục',status:'Đang xác minh',date:'16/12/2026',reports:6,claim:'Ảnh chụp thông báo nghỉ học đột xuất lan truyền trong các nhóm sinh viên nhưng bị cắt mất phần tiêu đề và chữ ký.',analysis:'Thông báo nội bộ của trường học luôn được đăng đồng thời trên hệ thống quản lý đào tạo hoặc fanpage/website có dấu xác thực của trường.',sources:['Website / Cổng sinh viên chính thức của nhà trường','Thông báo từ cố vấn học tập hoặc khoa chuyên môn'],advice:'Kiểm tra trực tiếp trên hệ thống thông báo chính thức của trường trước khi thay đổi lịch trình.'}
+];
+
+const lessons = [
+  {id:'BÀI 01',title:'5 câu hỏi vàng trước khi bấm nút chia sẻ',summary:'Checklist nhanh 30 giây giúp chặn đứng phần lớn tin giả cảm xúc.',content:['Ai là người đăng tải thông tin này và họ có chuyên môn/thẩm quyền liên quan không?','Nguồn gốc ban đầu của thông tin nằm ở đâu hay chỉ là "nghe nói", "nguồn trên mạng"?','Nội dung có kèm bằng chứng kiểm chứng được (văn bản, số liệu, link gốc) không?','Thời điểm và bối cảnh của thông tin có khớp với hiện tại không?','Có ít nhất một nguồn báo chí hoặc cơ quan độc lập nào khác xác nhận sự việc này chưa?']},
+  {id:'BÀI 02',title:'Nhận diện tiêu đề giật gân và bẫy cảm xúc',summary:'Vì sao tin giả thường khiến bạn tức giận, sợ hãi hoặc muốn chia sẻ ngay lập tức?',content:['Tin sai lệch thường khai thác tâm lý cấp bách bằng các cụm từ như "KHẨN CẤP", "CHIA SẺ NGAY KẺO BỊ XÓA", "100% SỰ THẬT".','Khi cảm xúc mạnh bị kích hoạt, người đọc dễ bỏ qua bước kiểm tra logic và nguồn tin.','Quy tắc thực hành: Hễ thấy một bài đăng thúc giục bạn chia sẻ ngay lập tức, hãy dừng lại ít nhất 1 phút để tìm kiếm từ khóa chính trên báo chí chính thống.']},
+  {id:'BÀI 03',title:'Kỹ năng kiểm tra hình ảnh và video',summary:'Cách phát hiện ảnh cũ dùng lại hoặc video bị cắt ghép sai ngữ cảnh.',content:['Sử dụng tính năng tìm kiếm hình ảnh ngược (Google Lens, TinEye) để xem bức ảnh từng xuất hiện vào năm nào và ở sự kiện nào.','Quan sát các chi tiết phụ trong khung hình: biển số xe, ngôn ngữ trên bảng hiệu, trang phục theo mùa, kiến trúc khu vực.','Với video ngắn, hãy tìm đoạn clip dài hơn để hiểu diễn biến trước và sau khoảnh khắc được cắt ra.']},
+  {id:'BÀI 04',title:'Phân biệt tin sai hoàn toàn và nội dung gây hiểu lầm',summary:'Không phải mọi thông tin lệch lạc đều được bịa đặt 100%.',content:['Tin bịa đặt (Fabricated): Nội dung hoàn toàn không có thật, được tạo ra để câu view hoặc lừa đảo.','Tin sai ngữ cảnh (Misleading Context): Sự việc hoặc hình ảnh có thật nhưng bị gán cho thời gian, địa điểm hoặc nguyên nhân khác.','Ý kiến cá nhân ngụy trang thành tin tức: Bài viết trộn lẫn bình luận chủ quan với một vài chi tiết thật khiến người đọc nhầm là thông tin đã kiểm chứng.']},
+  {id:'BÀI 05',title:'Nhận diện nội dung do AI tạo và Deepfake',summary:'Những lưu ý thực tế khi công nghệ tạo ảnh, giọng nói ngày càng tinh vi.',content:['Không dựa vào một dấu hiệu đơn lẻ như "nhìn hơi giả" vì công nghệ thay đổi rất nhanh.','Kiểm tra các điểm bất nhất vật lý: ánh sáng phản chiếu trong mắt, chữ viết trên nền bị biến dạng, nhịp chớp mắt hoặc khẩu hình lệch âm thanh.','Quan trọng nhất: Đối chiếu chéo với kênh truyền thông chính thức của nhân vật hoặc tổ chức xuất hiện trong video/giọng nói.']},
+  {id:'BÀI 06',title:'Phòng tránh lừa đảo qua đường link và tin nhắn giả mạo',summary:'Bảo vệ tài khoản ngân hàng, mạng xã hội và dữ liệu cá nhân.',content:['Kiểm tra kỹ tên miền trang web: các trang giả mạo thường thêm ký tự lạ hoặc dùng đuôi tên miền bất thường thay vì cổng dịch vụ công/ngân hàng chính thức.','Không nhập mật khẩu, mã OTP hoặc thông tin căn cước vào các biểu mẫu gửi qua tin nhắn lạ.','Khi nhận tin nhắn người thân vay tiền gấp, hãy gọi điện thoại trực tiếp qua số liên lạc thường dùng để xác nhận.']},
+  {id:'BÀI 07',title:'Đọc hiểu số liệu và biểu đồ trên mạng xã hội',summary:'Tránh bị đánh lừa bởi các con số thiếu mẫu số hoặc biểu đồ cắt trục.',content:['Một bài đăng nói "tăng 200%" nhưng không nêu con số ban đầu là bao nhiêu có thể chỉ là tăng từ 1 lên 3.','Kiểm tra xem biểu đồ có bị cắt bỏ phần gốc trục tung để phóng đại sự chênh lệch hay không.','Luôn hỏi: Dữ liệu này do tổ chức nào khảo sát, trên quy mô bao nhiêu người và vào năm nào?']},
+  {id:'BÀI 08',title:'Nguyên tắc an toàn khi báo cáo tin đáng ngờ',summary:'Góp phần làm sạch môi trường mạng mà không tự biến mình thành nguồn phát tán.',content:['Khi cần hỏi cộng đồng về một tin nghi giả, hãy chụp ảnh màn hình và ghi rõ "Cần kiểm chứng", tránh chia sẻ nguyên link bài gốc khiến tăng tương tác cho tin xấu.','Che mờ thông tin cá nhân, số điện thoại, hình ảnh trẻ em hoặc người không liên quan trước khi đăng tải.','Không quy chụp tội danh cho cá nhân khi chưa có kết luận từ cơ quan chức năng.']}
+];
+
+const mapPoints = [
+  {region:'Khu vực phía Bắc (Minh họa)',tag:'red',label:'Cảnh báo cao',title:'Tin đồn giả mạo thông báo giáo dục & giao thông',desc:'Nhóm nội dung thường lan truyền qua ảnh chụp màn hình cắt mất nguồn phát hành. Khuyến nghị: đối chiếu cổng thông tin sở/ngành.'},
+  {region:'Khu vực miền Trung (Minh họa)',tag:'orange',label:'Theo dõi thiên tai',title:'Ảnh mưa bão cũ bị chia sẻ lại sai thời điểm',desc:'Xuất hiện vào mùa mưa lũ khi người dùng chia sẻ lại ảnh từ các năm trước. Khuyến nghị: kiểm tra ngày đăng và bản tin khí tượng.'},
+  {region:'Khu vực phía Nam (Minh họa)',tag:'orange',label:'Lừa đảo trực tuyến',title:'Tin tuyển dụng cộng tác viên & giả mạo thương hiệu',desc:'Kêu gọi chuyển khoản đặt cọc hoặc truy cập đường link nhận thưởng. Khuyến nghị: không giao dịch qua link lạ.'},
+  {region:'Đồng bằng sông Cửu Long (Minh họa)',tag:'green',label:'Đã đối chiếu',title:'Tin đồn thất thiệt về giá nông sản & thu mua',desc:'Các thông tin truyền miệng thiếu nguồn đã được cơ quan địa phương và báo chí chính thống đính chính.'}
+];
+
+const quiz = [
+  {q:'Bạn nhận được một bài đăng khẳng định có sự kiện khẩn cấp nhưng không ghi nguồn. Bạn nên làm gì đầu tiên?',o:['Chia sẻ ngay để mọi người cùng biết','Kiểm tra thông báo từ cơ quan có thẩm quyền và báo chí chính thống','Tin vì thấy có nhiều lượt bình luận'],a:1,e:'Thông tin khẩn cấp cần được đối chiếu với nguồn chính thức trước tiên. Chia sẻ vội vàng có thể vô tình khuếch đại tin đồn.'},
+  {q:'Một bức ảnh ngập lụt được chú thích là sự kiện vừa xảy ra sáng nay. Cách kiểm tra phù hợp nhất là gì?',o:['Tin vào chú thích của người đăng','Chỉ nhìn số lượt thích và chia sẻ','Dùng tìm kiếm hình ảnh ngược để xem nguồn ảnh ban đầu và thời điểm chụp'],a:2,e:'Ảnh thiên tai cũ rất hay bị đăng lại kèm chú thích mới. Tìm kiếm hình ảnh ngược giúp xác định nguồn gốc và thời gian thật.'},
+  {q:'Một tiêu đề viết “100% SỰ THẬT, CHIA SẺ NGAY KẺO BỊ XÓA!”. Dấu hiệu nào cần cảnh giác?',o:['Ngôn ngữ tuyệt đối và thúc giục hành động gấp để lấn át tư duy kiểm chứng','Đây chắc chắn là thông tin nội bộ đáng tin','Không cần đọc nội dung bài viết'],a:0,e:'Các cụm từ kích thích cảm xúc mạnh và ép chia sẻ gấp là đặc điểm điển hình của nội dung câu tương tác hoặc tin sai lệch.'},
+  {q:'Công cụ phân tích tự động báo một bài viết có dấu hiệu đáng ngờ. Kết luận nào là chính xác?',o:['Bài viết chắc chắn là tin giả','Công cụ tự động luôn đúng tuyệt đối','Cần xem xét thêm nguồn gốc, bằng chứng và bối cảnh trước khi kết luận'],a:2,e:'Công cụ phân tích chỉ giúp phát hiện dấu hiệu rủi ro ban đầu; kết luận cuối cùng phải dựa trên bằng chứng và nguồn đối chiếu.'},
+  {q:'Khi gửi phiếu báo cáo một tin đáng ngờ, bạn nên cung cấp thông tin nào?',o:['Số điện thoại và địa chỉ nhà riêng của người đăng bài','Nội dung tóm tắt, đường link nguồn và lý do nghi ngờ','Lời khẳng định chắc chắn người đăng đang lừa đảo dù chưa có bằng chứng'],a:1,e:'Báo cáo hiệu quả cần mô tả rõ nội dung và nguồn gốc, đồng thời tuân thủ nguyên tắc bảo vệ dữ liệu cá nhân.'},
+  {q:'Một bài quảng cáo cam kết “chữa khỏi hoàn toàn bệnh tiểu đường sau 5 ngày”. Bạn nên đánh giá thế nào?',o:['Tin tưởng vì có hình ảnh người mặc áo blouse trắng','Cảnh giác vì tuyên bố chữa khỏi tuyệt đối trái với nguyên tắc y khoa','Mua dùng thử rồi mới kiểm tra'],a:1,e:'Quảng cáo sức khỏe dùng cam kết tuyệt đối hoặc hình ảnh giả danh bác sĩ là dấu hiệu rủi ro cao; cần kiểm tra qua kênh y tế chính thống.'},
+  {q:'Bạn nhận được tin nhắn báo tài khoản ngân hàng sắp bị khóa và yêu cầu bấm vào đường link lạ để xác minh. Bạn nên làm gì?',o:['Bấm ngay vào link và nhập mật khẩu để tránh bị khóa','Không bấm vào link; mở ứng dụng ngân hàng chính thức hoặc gọi tổng đài in trên thẻ','Chuyển tiếp tin nhắn cho bạn bè bấm thử'],a:1,e:'Ngân hàng không yêu cầu khách hàng đăng nhập hoặc nhập mã OTP qua đường link gửi kèm tin nhắn SMS/mạng xã hội.'},
+  {q:'Khi thấy một người quen chia sẻ thông tin chưa được kiểm chứng trên mạng xã hội, cách ứng xử phù hợp nhất là gì?',o:['Bình luận công kích nặng nề để họ xấu hổ','Nhắn tin hoặc bình luận lịch sự kèm đường link nguồn thông tin chính thống để họ cập nhật','Chia sẻ lại bài của họ kèm lời chế giễu'],a:1,e:'Trao đổi tôn trọng, dẫn nguồn rõ ràng giúp người chia sẻ dễ tiếp nhận thông tin đúng và hạn chế lan truyền tin sai.'}
+];
+
+let cases = JSON.parse(localStorage.getItem('truthCases') || 'null') || JSON.parse(JSON.stringify(initialCases));
+let reports = JSON.parse(localStorage.getItem('truthReports') || '[]');
+let contributions = JSON.parse(localStorage.getItem('truthContrib') || '[]');
+
+const $ = s => document.querySelector(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const pageNames = {
+  home:'Tổng quan',
+  scanner:'Phân tích tin tức',
+  database:'Kho hồ sơ mẫu',
+  report:'Báo cáo tin đáng ngờ',
+  evidence:'Hồ sơ xác minh',
+  media:'Kiểm tra hình ảnh',
+  community:'Cộng đồng đối chiếu',
+  map:'Bản đồ minh họa',
+  battle:'Thử thách nhận diện',
+  academy:'Góc kiến thức số',
+  about:'Về dự án & Phương pháp'
+};
+
+let toastTimer;
+function toast(msg){
+  const t = $('#toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function save(){
+  localStorage.setItem('truthCases', JSON.stringify(cases));
+  localStorage.setItem('truthReports', JSON.stringify(reports));
+  localStorage.setItem('truthContrib', JSON.stringify(contributions));
+}
+
+function closeSidebar(){
+  $('#sidebar').classList.remove('open');
+  $('#backdrop').classList.remove('show');
+}
+
+function go(id){
+  $$('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  $$('.nav button').forEach(b => b.classList.toggle('active', b.dataset.page === id));
+  $('#crumb').textContent = pageNames[id] || 'Tổng quan';
+  closeSidebar();
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(id === 'database') renderDB();
+  if(id === 'evidence') renderEvidence();
+}
+
+$$('.nav button').forEach(b => b.addEventListener('click', () => go(b.dataset.page)));
+$$('[data-go]').forEach(b => b.addEventListener('click', () => go(b.dataset.go)));
+$('#menuBtn').onclick = () => {
+  $('#sidebar').classList.toggle('open');
+  $('#backdrop').classList.toggle('show');
+};
+$('#backdrop').onclick = closeSidebar;
+
+function tag(s){
+  const c = s === 'Đã xác minh sai lệch' ? 'red' : s === 'Đang xác minh' ? 'orange' : s === 'Chưa đủ bằng chứng' ? 'gray' : 'green';
+  return `<span class="tag ${c}">${esc(s)}</span>`;
+}
+
+function cardHTML(c){
+  return `<div class="case">
+    <div>
+      <div class="casehead">${tag(c.status)}<span class="small muted">${esc(c.date)}</span></div>
+      <h3 class="clicktitle" data-case="${esc(c.id)}">${esc(c.title)}</h3>
+      <p>${esc(c.claim)}</p>
+    </div>
+    <div class="source">${esc(c.id)} · ${esc(c.topic)} · ${Number(c.reports)||1} lượt ghi nhận</div>
+  </div>`;
+}
+
+function bindCaseClicks(){
+  $$('[data-case]').forEach(el => el.onclick = () => openCase(el.dataset.case));
+}
+
+function renderHome(){
+  $('#homeCases').innerHTML = cases.slice(0, 2).map(cardHTML).join('');
+  bindCaseClicks();
+  $('#statCases').textContent = String(cases.length).padStart(2, '0');
+  $('#statReports').textContent = String(reports.length).padStart(2, '0');
+}
+
+function renderDB(){
+  const q = ($('#dbSearch').value || '').toLowerCase();
+  const f = $('#dbFilter').value;
+  const list = cases.filter(c => (f === 'all' || c.status === f) && [c.id, c.title, c.topic, c.claim].join(' ').toLowerCase().includes(q));
+  $('#dbList').innerHTML = list.length ? list.map(cardHTML).join('') : '<div class="empty">Không tìm thấy hồ sơ phù hợp. Bạn có thể thử từ khóa khác.</div>';
+  bindCaseClicks();
+}
+
+function renderEvidence(){
+  $('#evidenceList').innerHTML = cases.map(c => `<div class="case">
+    <div>
+      <div class="casehead">${tag(c.status)}<span class="small muted">${esc(c.id)} · ${esc(c.date)}</span></div>
+      <h3>${esc(c.title)}</h3>
+      <p><b>Tuyên bố cần kiểm tra:</b> ${esc(c.claim)}</p>
+      <p style="margin-top:6px"><b>Phân tích bối cảnh:</b> ${esc(c.analysis)}</p>
+      <p style="margin-top:6px"><b>Nguồn đối chiếu:</b> ${c.sources.map(esc).join(' · ')}</p>
+    </div>
+    <div class="notice" style="margin-top:6px"><b>Khuyến nghị:</b> ${esc(c.advice)}</div>
+  </div>`).join('');
+}
+
+function openCase(id){
+  const c = cases.find(x => x.id === id);
+  if(!c) return;
+  $('#modalEyebrow').textContent = `HỒ SƠ CHI TIẾT · ${c.id}`;
+  $('#modalContent').innerHTML = `
+    <h2 style="font:600 20px 'Space Grotesk',sans-serif;margin:4px 0 8px">${esc(c.title)}</h2>
+    <p class="muted small" style="margin-bottom:10px">${esc(c.date)} · Chủ đề: ${esc(c.topic)}</p>
+    ${tag(c.status)}
+    <div class="sectionhead"><h2>Tuyên bố được kiểm tra</h2></div>
+    <p class="small">${esc(c.claim)}</p>
+    <div class="sectionhead"><h2>Phân tích và bối cảnh</h2></div>
+    <p class="small">${esc(c.analysis)}</p>
+    <div class="sectionhead"><h2>Nguồn cần đối chiếu</h2></div>
+    <ul class="small">${c.sources.map(s => `<li>${esc(s)}</li>`).join('')}</ul>
+    <div class="notice">${esc(c.advice)}</div>
+    <p class="small muted" style="margin-top:12px">Ghi chú: Đây là hồ sơ dữ liệu phục vụ thực hành kỹ năng kiểm chứng.</p>
+  `;
+  $('#caseModal').classList.add('show');
+}
+
+function openLesson(idx){
+  const l = lessons[idx];
+  if(!l) return;
+  $('#modalEyebrow').textContent = `${l.id} · GÓC KIẾN THỨC SỐ`;
+  $('#modalContent').innerHTML = `
+    <h2 style="font:600 20px 'Space Grotesk',sans-serif;margin:4px 0 8px">${esc(l.title)}</h2>
+    <p class="muted small" style="margin-bottom:14px">${esc(l.summary)}</p>
+    <ul class="small" style="padding-left:18px;line-height:1.7">${l.content.map(item => `<li style="margin-bottom:8px">${esc(item)}</li>`).join('')}</ul>
+    <div class="notice">Thực hành ngay: Áp dụng các bước trên với một bài đăng bất kỳ bạn vừa gặp trên mạng xã hội hôm nay.</div>
+  `;
+  $('#caseModal').classList.add('show');
+}
+
+$('#closeModal').onclick = () => $('#caseModal').classList.remove('show');
+$('#caseModal').onclick = e => { if(e.target.id === 'caseModal') $('#caseModal').classList.remove('show'); };
+$('#dbSearch').oninput = renderDB;
+$('#dbFilter').onchange = renderDB;
+
+$('#sampleScan').onclick = () => {
+  $('#scanText').value = 'KHẨN CẤP!! Chia sẻ ngay cho người thân biết: uống nước chanh pha muối đặc mỗi sáng đảm bảo 100% chữa khỏi hoàn toàn mọi bệnh dạ dày sau 3 ngày, bác sĩ giấu không nói!!';
+  $('#scanResult').classList.remove('show');
+};
+
+$('#scanBtn').onclick = () => {
+  const s = $('#scanText').value.trim();
+  if(!s){ toast('Hãy nhập nội dung hoặc đường link cần phân tích.'); return; }
+  const flags = [];
+  let risk = 20;
+  if(/khẩn cấp|ngay lập tức|chia sẻ ngay|bí mật|sốc|100%|chắc chắn|chữa khỏi hoàn toàn|giấu không nói/i.test(s)){
+    flags.push('Phát hiện ngôn ngữ kích thích cảm xúc mạnh, khẳng định tuyệt đối (100%) hoặc thúc giục chia sẻ gấp.');
+    risk += 35;
+  }
+  if(!/http|nguồn|theo thông báo|cơ quan|bộ y tế|bộ giáo dục|báo cáo/i.test(s)){
+    flags.push('Chưa thấy dẫn nguồn văn bản, cơ quan ban hành hoặc tài liệu kiểm chứng cụ thể.');
+    risk += 25;
+  }
+  if(/chuyển khoản|đặt cọc|otp|nhận thưởng|miễn phí 100%/i.test(s)){
+    flags.push('Có từ khóa liên quan đến giao dịch tiền bạc hoặc ưu đãi bất thường — cần cảnh giác nguy cơ lừa đảo.');
+    risk += 25;
+  }
+  if(s.length < 90){
+    flags.push('Đoạn văn bản khá ngắn, thiếu bối cảnh thời gian và địa điểm cụ thể.');
+    risk += 10;
+  }
+  risk = Math.min(95, risk);
+  const level = risk >= 65 ? ['red','MỨC CẢNH BÁO CAO'] : risk >= 40 ? ['orange','CẦN ĐỐI CHIẾU THÊM'] : ['green','ÍT DẤU HIỆU BỀ MẶT'];
+  const barColor = risk >= 65 ? '#ff647c' : risk >= 40 ? '#ff9b54' : '#5be0ae';
+  if(!flags.length) flags.push('Không phát hiện từ khóa giật gân theo bộ quy tắc cơ bản, nhưng vẫn cần kiểm tra nguồn gốc trước khi tin.');
+
+  $('#scanResult').innerHTML = `
+    <span class="tag ${level[0]}">${level[1]}</span>
+    <h3 style="margin-top:12px">Kết quả rà soát dấu hiệu (${flags.length} lưu ý)</h3>
+    <div class="meter"><span style="width:${risk}%;background:${barColor}"></span></div>
+    <ul>${flags.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p><b>Bước tiếp theo gợi ý:</b> Tách 3–4 từ khóa chính của sự việc để tìm kiếm trên các trang báo chí chính thống hoặc cổng thông tin cơ quan quản lý.</p>
+    <div class="notice">Đây là kết quả phân tích quy tắc minh họa, không phải kết luận khẳng định tin thật hay tin giả.</div>
+  `;
+  $('#scanResult').classList.add('show');
+};
+
+$('#clearScan').onclick = () => {
+  $('#scanText').value = '';
+  $('#scanResult').classList.remove('show');
+};
+
+$('#reportForm').onsubmit = e => {
+  e.preventDefault();
+  const item = {
+    id: 'BC-' + String(Date.now()).slice(-6),
+    title: $('#rTitle').value.trim(),
+    type: $('#rType').value,
+    topic: $('#rTopic').value,
+    url: $('#rUrl').value.trim(),
+    desc: $('#rDesc').value.trim(),
+    evidence: $('#rEvidence').value.trim(),
+    status: 'Mới tiếp nhận',
+    date: new Date().toLocaleDateString('vi-VN')
+  };
+  reports.unshift(item);
+  cases.unshift({
+    id: item.id,
+    title: item.title,
+    topic: item.topic,
+    status: 'Mới tiếp nhận',
+    date: item.date,
+    reports: 1,
+    claim: item.desc,
+    analysis: item.evidence ? `Ghi chú người gửi: ${item.evidence}. Báo cáo đang chờ đối chiếu nguồn độc lập.` : 'Báo cáo mới được tiếp nhận trong phiên trải nghiệm. Chưa có kết luận xác minh.',
+    sources: item.url ? [item.url] : ['Chưa cung cấp đường link nguồn ban đầu'],
+    advice: 'Chưa chia sẻ lại nội dung này cho tới khi đối chiếu được nguồn chính thức.'
+  });
+  save();
+  renderHome();
+  e.target.reset();
+  toast('Đã tiếp nhận báo cáo và thêm vào kho hồ sơ.');
+  go('database');
+};
+
+$('#mediaFile').onchange = e => {
+  const f = e.target.files[0];
+  if(!f) return;
+  const u = URL.createObjectURL(f);
+  $('#mediaPreview').innerHTML = `<img src="${u}" alt="Ảnh xem trước" style="max-width:100%;max-height:260px;border-radius:10px;border:1px solid var(--line)"><p class="small muted" style="margin-top:6px">${esc(f.name)} · ${(f.size/1024).toFixed(1)} KB</p>`;
+  $('#mediaResult').classList.remove('show');
+};
+
+$('#mediaAnalyze').onclick = () => {
+  const f = $('#mediaFile').files[0];
+  if(!f){ toast('Bạn hãy chọn một tệp hình ảnh trước.'); return; }
+  const img = $('#mediaPreview img');
+  const dims = (img && img.naturalWidth) ? `${img.naturalWidth} × ${img.naturalHeight} px` : 'Đang đọc kích thước';
+  $('#mediaResult').innerHTML = `
+    <h3>Thông số tệp & Checklist kiểm tra</h3>
+    <p><b>Tên tệp:</b> ${esc(f.name)} · <b>Định dạng:</b> ${esc(f.type || 'Không xác định')} · <b>Kích thước:</b> ${dims} (${(f.size/1024).toFixed(1)} KB)</p>
+    <ul>
+      <li>Tải ảnh lên Google Lens hoặc TinEye để tìm thời điểm ảnh xuất hiện lần đầu tiên.</li>
+      <li>Kiểm tra xem ảnh có bị cắt mất góc logo đài truyền hình, ngày giờ hoặc dòng chú thích gốc hay không.</li>
+      <li>Quan sát kỹ chữ viết trên biển hiệu, ánh sáng và bóng đổ xem có dấu hiệu chỉnh sửa hoặc tạo bởi AI không.</li>
+    </ul>
+    <div class="notice">Ảnh chỉ được đọc cục bộ trên trình duyệt của bạn. Bản mô phỏng chưa tích hợp mô hình phát hiện deepfake.</div>
+  `;
+  $('#mediaResult').classList.add('show');
+};
+
+function renderContrib(){
+  $('#communityFeed').innerHTML = contributions.length
+    ? '<div class="sectionhead"><h2>Nguồn đối chiếu đã lưu trong phiên</h2></div>' + contributions.map(x => {
+        const href = safeUrl(x.link);
+        return `<div class="article">
+          <b>${esc(x.id)} · ${esc(x.kind)}</b>
+          <p>${esc(x.note || 'Không có ghi chú bổ sung.')}</p>
+          ${href !== '#' ? `<a href="${esc(href)}" target="_blank" rel="noopener noreferrer" style="font-size:11px;color:var(--cyan)">Mở tài liệu đối chiếu ↗</a>` : '<span class="small muted">Liên kết không hợp lệ</span>'}
+        </div>`;
+      }).join('')
+    : '';
+}
+
+$('#communityForm').onsubmit = e => {
+  e.preventDefault();
+  contributions.unshift({
+    id: $('#cCase').value.trim() || 'Chưa gắn mã',
+    kind: $('#cKind').value,
+    link: $('#cLink').value.trim(),
+    note: $('#cNote').value.trim()
+  });
+  save();
+  renderContrib();
+  e.target.reset();
+  toast('Đã lưu nguồn đối chiếu vào phiên làm việc.');
+};
+
+function selectMapPin(idx){
+  const p = mapPoints[idx] || mapPoints[0];
+  $$('.pin').forEach((el, i) => el.classList.toggle('active', i === idx));
+  $('#mapCaption').innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px">
+      <b>${esc(p.region)}</b>
+      <span class="tag ${p.tag}">${esc(p.label)}</span>
+    </div>
+    <div style="color:#dff6ff;font-weight:600;margin-bottom:3px">${esc(p.title)}</div>
+    <span style="color:#9cb6c8">${esc(p.desc)}</span>
+  `;
+}
+$$('.pin').forEach(btn => btn.onclick = () => selectMapPin(Number(btn.dataset.pin)));
+
+let qi = 0, score = 0, answered = false;
+function showQ(){
+  const q = quiz[qi];
+  $('#qNum').textContent = qi + 1;
+  $('#score').textContent = score;
+  $('#qProgress').style.width = ((qi + 1) / quiz.length * 100) + '%';
+  $('#question').textContent = q.q;
+  $('#options').innerHTML = q.o.map((x, i) => `<button class="quizopt" data-opt="${i}">${String.fromCharCode(65 + i)}. ${esc(x)}</button>`).join('');
+  $('#quizExplain').classList.remove('show');
+  $('#nextQ').style.display = 'none';
+  answered = false;
+  $$('[data-opt]').forEach(b => b.onclick = () => {
+    if(answered) return;
+    answered = true;
+    const n = Number(b.dataset.opt);
+    if(n === q.a) score++;
+    $$('[data-opt]').forEach((x, j) => {
+      if(j === q.a) x.classList.add('correct');
+      else if(j === n) x.classList.add('wrong');
+      x.disabled = true;
+    });
+    $('#score').textContent = score;
+    $('#quizExplain').innerHTML = `<b>${n === q.a ? 'Chính xác!' : 'Chưa chính xác.'}</b><p>${esc(q.e)}</p>`;
+    $('#quizExplain').classList.add('show');
+    $('#nextQ').style.display = 'inline-flex';
+    $('#nextQ').textContent = qi === quiz.length - 1 ? 'Xem tổng kết →' : 'Câu tiếp theo →';
+  });
+}
+
+$('#nextQ').onclick = () => {
+  if(qi < quiz.length - 1){
+    qi++;
+    showQ();
+  } else {
+    const msg = score >= 7
+      ? 'Xuất sắc! Bạn có tư duy phản biện và thói quen kiểm chứng nguồn rất vững vàng.'
+      : score >= 5
+      ? 'Khá tốt! Hãy tiếp tục duy trì thói quen đối chiếu nguồn gốc trước khi chia sẻ.'
+      : 'Bạn nên xem lại phần giải thích từng câu và đọc thêm Góc kiến thức số nhé.';
+    $('#question').textContent = `Hoàn thành thử thách: Bạn đạt ${score}/${quiz.length} điểm. ${msg}`;
+    $('#options').innerHTML = '';
+    $('#quizExplain').classList.remove('show');
+    $('#nextQ').style.display = 'none';
+  }
+};
+$('#restartQ').onclick = () => { qi = 0; score = 0; showQ(); };
+
+function renderAcademy(){
+  $('#academyGrid').innerHTML = lessons.map((l, idx) => `
+    <div class="card feature" data-lesson="${idx}">
+      <span class="tag">${esc(l.id)}</span>
+      <h3 style="margin-top:12px">${esc(l.title)}</h3>
+      <p>${esc(l.summary)}</p>
+      <span class="arrow">Đọc bài ↗</span>
+    </div>
+  `).join('');
+  $$('[data-lesson]').forEach(el => el.onclick = () => openLesson(Number(el.dataset.lesson)));
+}
+
+$('#resetDemo').onclick = () => {
+  localStorage.removeItem('truthCases');
+  localStorage.removeItem('truthReports');
+  localStorage.removeItem('truthContrib');
+  cases = JSON.parse(JSON.stringify(initialCases));
+  reports = [];
+  contributions = [];
+  renderHome();
+  renderDB();
+  renderEvidence();
+  renderContrib();
+  toast('Đã khôi phục toàn bộ dữ liệu mẫu về trạng thái ban đầu.');
+};
+
+renderHome();
+renderDB();
+renderEvidence();
+renderContrib();
+renderAcademy();
+selectMapPin(0);
+showQ();
+</script>
+</body>
+</html>
